@@ -8,7 +8,8 @@ Modèles de référence (6 semaines d'entraînement + semaine de course) pour ch
   allures en % de VMA). Colonnes : km env. (D), durée (E), contenu (F), allure(s) (G, ex. « A2 A3 »,
   « sprint »), temps spécifique saisi (H, ex. « 27'30 »). Quand la colonne G est vide mais que le
   contenu nomme une allure (S10 à S12), l'allure est reprise du contenu.
-* Semi-marathon : proposition construite dans le même esprit, à ajuster par le coach.
+* Semi-marathon : plan 12 semaines fourni par le coach (S1 à S12, 3 à 4 séances/semaine, semaines
+  d'assimilation S4 et S8, course le JOUR J en S12).
 
 Fréquence : chaque séance est marquée « 3-4 » (faite dans tous les cas) ou « 4 » (faite
 seulement quand l'élève s'entraîne 4 fois par semaine). Avec 3 séances, on garde la qualité
@@ -79,47 +80,74 @@ MARATHON: list[dict] = [
     ]},
 ]
 
-# --------------------------------------------------------------------------- Semi-marathon
+# --------------------------------------------------------------------------- Semi-marathon (12 semaines)
 SEMI: list[dict] = [
-    {"phase": "Développement", "sessions": [
-        _s("s1", "10", "1:00", '2x(6x30"/30")', "Sprint"),
-        _s("s2", "10", "0:55", "3x2000 A3 r=2'", "A3"),
-        _s("s3", "8", "0:50", "end", "Endurance", frequence=ONLY4),
-        _s("s4", "15", "1:30", "end dont 2x3000 A1", "A1"),
+    {"phase": "", "sessions": [                                            # S1
+        _s("s1", "10", "", "Endu 10km dont 2x1000m Allure 2 récup 1km", "A2", km_spe=2.0),
+        _s("s2", "10", "", "Endu 10km dont 3x1000m Allure 1 récup 1 km", "A1", km_spe=3.0),
+        _s("s3", "11", "", "Endu 11km", "Endurance", frequence=ONLY4),
+        _s("s4", "16", "", "Endu 16 km dont 3000m Allure 1", "A1", km_spe=3.0),
     ]},
-    {"phase": "Développement", "sessions": [
-        _s("s1", "11", "1:00", "10x400 A4 r=1'30", "A4"),
-        _s("s2", "12", "1:05", "3x3000 A2 r=2'", "A2"),
-        _s("s3", "8", "0:50", "end", "Endurance", frequence=ONLY4),
-        _s("s4", "16", "1:35", "end dont 2x4000 A1", "A1"),
+    {"phase": "", "sessions": [                                            # S2
+        _s("s1", "12", "", "Endu 12 km dont 2000m Allure 2", "A2", km_spe=2.0),
+        _s("s2", "12", "", "Endu 12 km", "Endurance", frequence=ONLY4),
+        _s("s3", "12", "", "Endu 12 km dont 3x1000m Allure 2", "A2", km_spe=3.0),
+        _s("s4", "16", "", "Endu 16 km dont 4000m Allure 1", "A1", km_spe=4.0),
     ]},
-    {"phase": "Spécifique", "sessions": [
-        _s("s1", "11", "1:00", "4x1000 A3 r=1'30", "A3"),
-        _s("s2", "13", "1:10", "2x5000 A2 r=3'", "A2"),
-        _s("s3", "9", "0:55", "end", "Endurance", frequence=ONLY4),
-        _s("s4", "18", "1:45", "end dont 3x3000 A2 r=2'", "A2"),
+    {"phase": "", "sessions": [                                            # S3
+        _s("s1", "13", "", "Endu 13 km dont 3x1000m Allure 3", "A3", km_spe=3.0),
+        _s("s2", "17", "", "Endu 17km dont 3x2000m Allure 1 récup 1000m", "A1", km_spe=6.0),
+        _s("s3", "18", "", "Endu 18km dont 2x2000m All 2 récup 2000m", "A2", km_spe=4.0),
     ]},
-    {"phase": "Spécifique", "sessions": [
-        _s("s1", "12", "1:05", "6x1000 A3 r=1'30", "A3"),
-        _s("s2", "13", "1:10", "3x4000 A2 r=2'", "A2"),
-        _s("s3", "10", "1:00", "end", "Endurance", frequence=ONLY4),
-        _s("s4", "19", "1:50", "end dont 8000 A2", "A2"),
+    {"phase": "Assimilation", "sessions": [                                # S4
+        _s("s1", "", "0:50", "Assimilation 50' A1", "A1", temps_spe="50'"),
+        _s("s2", "", "0:50", "Assimilation 50' A1", "A1", temps_spe="50'"),
+        _s("s3", "", "0:50", "Assimilation 50' A1", "A1", temps_spe="50'"),
     ]},
-    {"phase": "Spécifique", "sessions": [
-        _s("s1", "10", "0:55", '2x(6x30"/30")', "Sprint"),
-        _s("s2", "12", "1:05", "2x6000 A2 r=3'", "A2"),
-        _s("s3", "8", "0:50", "end", "Endurance", frequence=ONLY4),
-        _s("s4", "16", "1:35", "end dont 2x3000 A2", "A2"),
+    {"phase": "", "sessions": [                                            # S5
+        _s("s1", "10", "", "Endu 10km", "Endurance", frequence=ONLY4),
+        _s("s2", "13", "", "Endu 13km dont 2x3000m All 2 récup 2000m", "A2", km_spe=6.0),
+        _s("s3", "10", "", "Endu 10 km dont 2x2000m All 1 récup 1000m", "A1", km_spe=4.0),
+        _s("s4", "22", "", "Endu 22km dont 2000m All 1", "A1", km_spe=2.0),
     ]},
-    {"phase": TAPER, "sessions": [
-        _s("s1", "9", "0:50", "5x1000 A3 r=1'30", "A3"),
-        _s("s2", "10", "0:55", "3000 A2 + 2000 A2 r=2'", "A2"),
-        _s("s3", "7", "0:45", "end", "Endurance", frequence=ONLY4),
-        _s("s4", "12", "1:10", "end dont 4000 A2", "A2"),
+    {"phase": "", "sessions": [                                            # S6
+        _s("s1", "13", "", "Endu 13km", "Endurance"),
+        _s("s2", "14", "", "Endu 14km dont All 1 2x2000m récup 2000m", "A1", km_spe=4.0),
+        _s("s3", "10", "", "Endu 10km", "Endurance", frequence=ONLY4),
+        _s("s4", "23", "", "Endu 23 km dont 2x7000m allure 2 récup 2000m", "A2", km_spe=14.0,
+           remarque="Dernier travail sur allure semi"),
     ]},
-    {"phase": TAPER, "sessions": [
-        _s("s1", "8", "0:45", "end dont 3x1000 A2", "A2", km_spe=3.0),
-        _s("s2", "5", "0:30", "end + 4 lignes droites", "Endurance", frequence=ONLY4),
+    {"phase": "Environ 52 km — Le travail sur Allure marathon devient prioritaire, un peu d'Allure 10 km en complément",
+     "sessions": [                                                         # S7
+        _s("s1", "16", "", "Endu 16km dont 2000m All 3", "A3", km_spe=2.0),
+        _s("s2", "16", "", "Endu 16km dont 3x2000m All 1", "A1", km_spe=6.0),
+        _s("s3", "20", "", "Endu 20km dont 2x3000m All 1", "A1", km_spe=6.0),
+    ]},
+    {"phase": "Assimilation", "sessions": [                                # S8
+        _s("s1", "", "0:50", "Assimilation 50' A1", "A1", temps_spe="50'"),
+        _s("s2", "", "0:50", "Assimilation 50' A1", "A1", temps_spe="50'"),
+        _s("s3", "", "0:50", "Assimilation 50' A1", "A1", temps_spe="50'"),
+    ]},
+    {"phase": "Environ 60 km", "sessions": [                               # S9
+        _s("s1", "12", "", "Endu 12km", "Endurance", frequence=ONLY4),
+        _s("s2", "12", "", "Endu 12 km dont 2x2000m All 1 récup 1000m", "A1", km_spe=4.0),
+        _s("s3", "14", "", "Endu 14 km dont 2x2000m All 3 récup 2000m", "A3", km_spe=4.0),
+        _s("s4", "23", "", "Endu 23 km dont 8 km All 1", "A1", km_spe=8.0),
+    ]},
+    {"phase": "Environ 65 km", "sessions": [                               # S10
+        _s("s1", "16", "", "Endu 16km dont 2000m All 1 + 1000m All 3 + 2000m All 1", "A1,A3"),
+        _s("s2", "12", "", "Endu 12 km", "Endurance", frequence=ONLY4),
+        _s("s3", "12", "", "Endu 12 km dont 10km All 1", "A1", km_spe=10.0),
+        _s("s4", "25", "", "Endu 25km", "Endurance"),
+    ]},
+    {"phase": TAPER, "sessions": [                                         # S11
+        _s("s1", "10", "", "End 10 km A1", "A1"),
+        _s("s2", "7", "", "End 7 km A1", "A1"),
+        _s("s3", "13", "", "End 13 km dont 2x2000m A2", "A2", km_spe=4.0),
+    ]},
+    {"phase": TAPER, "sessions": [                                         # S12 (course)
+        _s("s1", "10", "", "End 10km dont 4000m A2", "A2", km_spe=4.0),
+        _s("s2", "5", "", "End 5km dont 2000m A2", "A2", km_spe=2.0),
         _s(RACE_DAY_LABEL, "21.1", "", "Semi-marathon", "A2", km_spe=21.1,
            remarque="Durée = objectif (calculée automatiquement)"),
     ]},
